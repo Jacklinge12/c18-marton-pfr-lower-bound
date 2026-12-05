@@ -1,0 +1,30 @@
+# Instances of A = B1 u B2 in F_2^m x F_2^k,
+#   B1 = {(x,0): |x| <= r},  B2 = {(x,y): |x| <= w, y arbitrary}.
+# Vector convention for the programs: x is the low m bits, y the next k bits.
+#
+# Small lines (checked from the sets themselves by brute_force.py, and from the
+# closed formulas by verify.py):
+#   small  m k r w  |A|  |A+A|  B
+# where B = min over coordinate sets S with |S| = n - floor(log2|A|) of |A n F_2^S|,
+# a lower bound for the covering number N(A).
+small 4 2 1 1 20 44 3
+small 4 2 2 1 26 61 4
+small 5 1 2 2 32 62 2
+small 3 3 1 1 32 56 2
+small 6 1 2 1 29 99 7
+small 5 2 2 1 34 109 4
+small 4 3 1 1 40 88 3
+#
+# Large lines (checked by verify.py with exact integers):
+#   large  eta  m k r w  R
+# with r = floor((1/2 - eta) m), k = w = m - floor(log2 V(m, r)), and R a lower bound
+# (rounded down) for log2 B / log2(|A+A|/|A|), hence for log N(A) / log K.
+large 0.05 2000 18 900 18 1.548
+large 0.05 8000 63 3600 63 1.5679
+large 0.05 32000 237 14400 237 1.5739
+large 0.05 64000 469 28800 469 1.5752
+large 0.02 8000 13 3840 13 1.7295
+large 0.02 32000 42 15360 42 1.784
+large 0.02 64000 79 30720 79 1.7903
+large 0.01 32000 13 15680 13 1.7988
+large 0.01 128000 42 62720 42 1.8738
